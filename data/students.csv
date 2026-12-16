@@ -1,0 +1,121 @@
+﻿student_id,student_name,department,mathematics,programming,database_systems,data_structures,communication,attendance_pct,total_marks
+STU2026001,Nikhil Gupta,Computer Science,55,71,60,53,73,77,312
+STU2026002,Ishaan Reddy,Electronics,56,66,46,73,69,67,310
+STU2026003,Aadhya Gupta,Computer Science,87,75,91,76,100,85,429
+STU2026004,Siddharth Malhotra,Computer Science,56,65,35,55,65,53,276
+STU2026005,Rahul Joshi,Computer Science,54,51,30,38,56,53,229
+STU2026006,Atharv Rao,Computer Science,63,52,58,70,70,54,313
+STU2026007,Krishna Sharma,Data Science,59,42,49,38,64,64,252
+STU2026008,Pari Malhotra,Electronics,53,56,52,73,58,52,292
+STU2026009,Pranav Sinha,Electronics,58,71,58,71,84,70,342
+STU2026010,Myra Joshi,Data Science,91,72,95,98,83,95,439
+STU2026011,Karan Gupta,Computer Science,73,56,50,56,70,73,305
+STU2026012,Riya Tiwari,Mechanical,75,86,96,87,72,84,416
+STU2026013,Diya Sinha,Computer Science,42,50,57,54,48,62,251
+STU2026014,Yash Patel,Computer Science,69,73,43,48,74,67,307
+STU2026015,Kavya Kumar,Information Tech,75,81,76,65,72,92,369
+STU2026016,Ayaan Sharma,Data Science,100,89,100,88,95,96,472
+STU2026017,Sara Bose,Mechanical,60,77,AB,59,79,57,275
+STU2026018,Anika Bose,Information Tech,56,56,56,82,78,90,328
+STU2026019,Kiara Das,Electronics,87,87,60,69,78,57,381
+STU2026020,Kabir Sinha,Information Tech,66,74,79,64,85,87,368
+STU2026021,Nikhil Singh,Data Science,78,64,69,84,88,62,383
+STU2026022,Pooja Sinha,Information Tech,97,74,83,74,89,74,417
+STU2026023,Riya Kulkarni,Computer Science,75,83,62,75,86,90,381
+STU2026024,Ira Singh,Information Tech,37,43,33,40,43,54,196
+STU2026025,Kavya Kapoor,Data Science,82,94,70,88,75,73,409
+STU2026026,Ayaan Sinha,Electronics,85,61,68,83,69,81,366
+STU2026027,Pranav Pillai,Information Tech,54,40,63,50,60,52,267
+STU2026028,Nikhil Tiwari,Data Science,75,88,93,77,99,97,432
+STU2026029,Riya Iyer,Data Science,71,73,59,72,59,62,334
+STU2026030,Sai Menon,Data Science,64,84,72,69,74,98,363
+STU2026031,Rohan Patel,Information Tech,58,74,70,78,66,60,346
+STU2026032,Kabir Mehta,Electronics,74,76,76,70,80,61,376
+STU2026033,Harsh Kulkarni,Data Science,77,75,59,70,78,66,359
+STU2026034,Anika Tiwari,Electronics,64,67,54,69,68,93,322
+STU2026035,Aarav Sinha,Electronics,72,65,50,56,77,66,320
+STU2026036,Anika Pillai,Information Tech,77,77,65,68,76,76,363
+STU2026037,Riya Nair,Computer Science,77,88,73,63,73,57,374
+STU2026038,Sai Iyer,Computer Science,48,58,75,73,76,52,330
+STU2026039,Aadhya Das,Computer Science,73,61,54,77,64,90,329
+STU2026040,Myra Agarwal,Electronics,94,100,82,87,100,86,463
+STU2026041,Pooja Menon,Information Tech,71,95,96,95,79,90,436
+STU2026042,Karan Tiwari,Information Tech,91,71,68,88,78,91,396
+STU2026043,Ira Sinha,Information Tech,65,83,64,59,87,54,358
+STU2026044,Sai Pillai,Electronics,71,76,61,58,64,98,330
+STU2026045,Rahul Patel,Computer Science,69,84,72,61,84,74,370
+STU2026046,Navya Das,Electronics,65,68,64,67,51,54,315
+STU2026047,Ishaan Joshi,Information Tech,77,68,76,76,81,93,378
+STU2026048,Shaurya Pillai,Computer Science,77,88,74,84,75,81,398
+STU2026049,Saanvi Gupta,Computer Science,60,58,57,66,54,57,295
+STU2026050,Rohan Agarwal,Data Science,88,89,84,91,98,91,450
+STU2026051,Arjun Gupta,Information Tech,79,78,88,74,89,70,408
+STU2026052,Arjun Kapoor,Data Science,77,85,94,86,94,84,436
+STU2026053,Navya Tiwari,Computer Science,66,70,59,72,64,82,331
+STU2026054,Reyansh Kapoor,Computer Science,42,45,57,47,65,57,256
+STU2026055,Vivaan Mehta,Computer Science,56,72,71,78,81,93,358
+STU2026056,Vivaan Bose,Information Tech,56,85,59,57,65,93,322
+STU2026057,Vihaan Gupta,Data Science,70,66,50,67,76,59,329
+STU2026058,Kavya Bose,Data Science,57,87,62,74,64,75,344
+STU2026059,Pranav Menon,Electronics,73,75,57,57,61,90,323
+STU2026060,Ishaan Sinha,Mechanical,82,63,81,62,71,56,359
+STU2026061,Rahul Kapoor,Computer Science,75,70,71,72,67,58,355
+STU2026062,Ayaan Kulkarni,Mechanical,45,62,50,67,45,52,269
+STU2026063,Vivaan Reddy,Computer Science,85,86,AB,76,77,74,324
+STU2026064,Tanvi Verma,Computer Science,56,67,51,69,70,60,313
+STU2026065,Kiara Gupta,Information Tech,71,64,71,77,76,52,359
+STU2026066,Ayaan Deshmukh,Information Tech,58,60,64,64,49,60,295
+STU2026067,Riya Sinha,Mechanical,56,74,67,72,84,87,353
+STU2026068,Myra Iyer,Mechanical,79,68,49,70,83,60,349
+STU2026069,Neha Joshi,Electronics,46,49,69,68,73,56,305
+STU2026070,Harsh Tiwari,Mechanical,71,72,56,82,83,91,364
+STU2026071,Pranav Kulkarni,Information Tech,75,56,73,67,68,89,339
+STU2026072,Vivaan Mehta,Computer Science,58,69,72,64,61,85,324
+STU2026073,Aarav Deshmukh,Mechanical,92,100,99,100,85,86,476
+STU2026074,Anika Iyer,Data Science,53,66,72,53,73,92,317
+STU2026075,Yash Nair,Data Science,78,91,90,80,69,66,408
+STU2026076,Vivaan Agarwal,Mechanical,75,99,73,93,88,86,428
+STU2026077,Arjun Nair,Information Tech,59,48,45,60,48,69,260
+STU2026078,Karan Rao,Mechanical,71,63,61,76,68,85,339
+STU2026079,Nikhil Deshmukh,Data Science,75,74,67,57,82,91,355
+STU2026080,Reyansh Singh,Information Tech,76,72,85,65,66,77,364
+STU2026081,Ananya Das,Data Science,61,57,49,68,56,71,291
+STU2026082,Meera Malhotra,Data Science,72,66,59,68,75,66,340
+STU2026083,Vihaan Kulkarni,Computer Science,96,100,79,87,97,92,459
+STU2026084,Shaurya Iyer,Computer Science,51,66,74,64,76,83,331
+STU2026085,Myra Malhotra,Information Tech,79,86,77,80,67,54,389
+STU2026086,Kabir Joshi,Mechanical,74,71,67,69,84,96,365
+STU2026087,Siddharth Verma,Information Tech,70,68,76,60,81,59,355
+STU2026088,Pranav Kumar,Mechanical,82,91,66,91,79,74,409
+STU2026089,Rahul Sharma,Electronics,81,75,59,72,75,55,362
+STU2026090,Rohan Sharma,Electronics,60,69,68,54,64,80,315
+STU2026091,Atharv Verma,Electronics,70,85,65,62,79,95,361
+STU2026092,Sneha Reddy,Electronics,53,55,56,43,64,55,271
+STU2026093,Pranav Gupta,Computer Science,75,75,45,60,63,80,318
+STU2026094,Kavya Sharma,Information Tech,AB,57,52,65,57,70,231
+STU2026095,Aditya Nair,Computer Science,87,91,84,90,93,99,445
+STU2026096,Sneha Pillai,Electronics,57,82,80,76,67,66,362
+STU2026097,Myra Agarwal,Information Tech,92,82,71,69,85,87,399
+STU2026098,Arjun Gupta,Information Tech,95,79,79,100,100,91,453
+STU2026099,Anika Kapoor,Electronics,70,89,86,95,100,98,440
+STU2026100,Pooja Das,Mechanical,78,83,78,79,100,75,418
+STU2026101,Yash Kumar,Data Science,58,68,56,51,69,52,302
+STU2026102,Sai Kulkarni,Computer Science,56,64,82,61,78,52,341
+STU2026103,Krishna Chopra,Data Science,66,66,63,77,72,57,344
+STU2026104,Ishaan Das,Information Tech,81,82,89,94,100,93,446
+STU2026105,Aditya Pillai,Computer Science,76,91,94,92,100,93,453
+STU2026106,Vihaan Kapoor,Data Science,72,94,70,78,94,82,408
+STU2026107,Ishaan Kapoor,Mechanical,88,98,75,79,94,92,434
+STU2026108,Meera Rao,Data Science,62,75,67,64,74,65,342
+STU2026109,Yash Kulkarni,Information Tech,91,83,72,72,89,96,407
+STU2026110,Kiara Tiwari,Data Science,89,77,78,76,82,93,402
+STU2026111,Ananya Nair,Electronics,68,63,82,57,72,99,342
+STU2026112,Myra Nair,Information Tech,89,93,97,83,100,88,462
+STU2026113,Vihaan Bose,Computer Science,78,67,61,70,83,82,359
+STU2026114,Krishna Iyer,Data Science,60,48,64,66,47,58,285
+STU2026115,Ira Kapoor,Computer Science,51,55,59,50,56,85,271
+STU2026116,Yash Kumar,Information Tech,61,48,63,62,48,61,282
+STU2026117,Harsh Agarwal,Data Science,42,67,56,51,44,54,260
+STU2026118,Aadhya Agarwal,Computer Science,64,59,55,64,53,64,295
+STU2026119,Rahul Sharma,Data Science,71,55,43,71,60,75,300
+STU2026120,Pari Reddy,Computer Science,73,57,50,64,77,84,321

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDENTPULSE – Student Performance & Attendance Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">STUDENTPULSE</span>
+          <span class="brand-sub">Academic Analytics</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-section="performance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span>Performance Analysis</span>
+        </button>
+        <button class="nav-item" data-section="attendance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Attendance Analysis</span>
+        </button>
+        <button class="nav-item" data-section="records">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Student Records</span>
+        </button>
+        <button class="nav-item" data-section="insights">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Smart Insights</span>
+        </button>
+        <button class="nav-item" data-section="import">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Data Import</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dataset-pill">
+          <span class="dot"></span>
+          <span id="datasetLabel">Sample Data (120 Students)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <p class="page-subtitle">Faculty Academic &amp; Attendance Intelligence</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <div class="filter-group">
+            <label for="globalDeptFilter">Department</label>
+            <select id="globalDeptFilter">
+              <option value="ALL">All Departments</option>
+            </select>
+          </div>
+          <button class="btn-secondary" id="resetFiltersBtn">Reset</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. OVERVIEW -->
+        <section class="view-section active" id="section-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Students</div>
+              <div class="kpi-value" id="kpiTotalStudents">0</div>
+              <div class="kpi-meta">Active enrolled cohort</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Average Marks</div>
+              <div class="kpi-value" id="kpiAvgMarks">0%</div>
+              <div class="kpi-meta">Across 5 core subjects</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overall Attendance</div>
+              <div class="kpi-value" id="kpiAvgAttendance">0%</div>
+              <div class="kpi-meta">75% minimum threshold</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pass Percentage</div>
+              <div class="kpi-value" id="kpiPassRate">0%</div>
+              <div class="kpi-meta">Avg &ge; 40% &amp; no core fail</div>
+            </div>
+            <div class="kpi-card kpi-risk">
+              <div class="kpi-label">Students at Academic Risk</div>
+              <div class="kpi-value" id="kpiAtRisk">0</div>
+              <div class="kpi-meta">Marks &lt; 45% or Attendance &lt; 75%</div>
+            </div>
+          </div>
+
+          <div class="charts-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Subject-Wise Average Marks</h3>
+                <span class="badge">Cohort Mean</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="overviewSubjectChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Department Performance &amp; Attendance</h3>
+                <span class="badge">Comparison</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="overviewDeptChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PERFORMANCE ANALYSIS -->
+        <section class="view-section" id="section-performance">
+          <div class="charts-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Subject-Wise Average Marks</h3>
+                <span class="badge">0–100 Scale</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="perfSubjectChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Grade Distribution</h3>
+                <span class="badge">A+ to F</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="perfGradeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid-2" style="margin-top: 1.25rem;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Pass vs Fail Comparison</h3>
+                <span class="badge">Cohort Split</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="perfPassFailChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Top 10 Students</h3>
+                <span class="badge">By Average Marks</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="top10Table">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Department</th>
+                      <th>Avg Marks</th>
+                      <th>Grade</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ATTENDANCE ANALYSIS -->
+        <section class="view-section" id="section-attendance">
+          <div class="kpi-grid kpi-grid-3">
+            <div class="kpi-card">
+              <div class="kpi-label">Overall Attendance</div>
+              <div class="kpi-value" id="attOverallPct">0%</div>
+              <div class="kpi-meta">Mean across filtered cohort</div>
+            </div>
+            <div class="kpi-card kpi-risk">
+              <div class="kpi-label">Below 75% Attendance</div>
+              <div class="kpi-value" id="attBelow75Count">0</div>
+              <div class="kpi-meta">Requires faculty follow-up</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Attendance–Marks Correlation</div>
+              <div class="kpi-value" id="attCorrelation">0.00</div>
+              <div class="kpi-meta">Pearson r coefficient</div>
+            </div>
+          </div>
+
+          <div class="charts-grid-2" style="margin-top: 1.25rem;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Attendance Distribution</h3>
+                <span class="badge">Student Buckets</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="attDistChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Attendance vs Academic Performance</h3>
+                <span class="badge">Scatter Plot</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="attScatterChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 1.25rem;">
+            <div class="card-header">
+              <h3>Students Below 75% Attendance</h3>
+              <span class="badge badge-danger" id="below75Badge">0 Students</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="below75Table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Attendance %</th>
+                    <th>Avg Marks</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. STUDENT RECORDS -->
+        <section class="view-section" id="section-records">
+          <div class="card">
+            <div class="records-toolbar">
+              <input type="text" id="recordSearch" placeholder="Search by Student ID or Name..." />
+              <select id="recordStatusFilter">
+                <option value="ALL">All Status</option>
+                <option value="Pass">Pass</option>
+                <option value="Fail">Fail</option>
+              </select>
+              <select id="recordGradeFilter">
+                <option value="ALL">All Grades</option>
+                <option value="A+">A+</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="F">F</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="recordsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Math</th>
+                    <th>Prog</th>
+                    <th>DBMS</th>
+                    <th>DSA</th>
+                    <th>Comm</th>
+                    <th>Avg</th>
+                    <th>Attendance</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="table-footer" id="recordsCountLabel">Showing 0 records</div>
+          </div>
+        </section>
+
+        <!-- 5. SMART INSIGHTS -->
+        <section class="view-section" id="section-insights">
+          <div class="insights-grid" id="insightsContainer"></div>
+        </section>
+
+        <!-- 6. DATA IMPORT -->
+        <section class="view-section" id="section-import">
+          <div class="card import-card">
+            <div class="card-header">
+              <h3>Upload &amp; Clean Student CSV</h3>
+              <span class="badge">Client-Side Processing</span>
+            </div>
+            <p class="import-desc">
+              Upload a CSV file containing <code>student_id, student_name, department, mathematics, programming, database_systems, data_structures, communication, attendance_pct</code>. Missing values, <code>AB</code> (absent) markers, and duplicate student IDs are automatically handled.
+            </p>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="csvFileInput" accept=".csv" hidden />
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p><strong>Click to select a CSV file</strong> or drag and drop it here</p>
+              <span class="upload-hint">Maximum recommended size: 5MB</span>
+            </div>
+            <div class="import-actions">
+              <button class="btn-primary" id="downloadCleanedBtn">Download Cleaned CSV</button>
+              <button class="btn-secondary" id="restoreSampleBtn">Restore Sample Dataset</button>
+            </div>
+            <div class="import-log" id="importLog" hidden></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
